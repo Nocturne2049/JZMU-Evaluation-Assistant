@@ -1,0 +1,30 @@
+name: Publish Release
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Create v1.0.0 release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: v1.0.0
+          body: |
+            JZMU Evaluation Assistant v1.0.0
+
+            Usage-only documentation is included in README.md (English default) and README.zh-CN.md.
+
+            Please read the disclaimers before using the userscript. Use at your own risk.
+          files: |
+            JZMU-Evaluation-Assistant.user.js
